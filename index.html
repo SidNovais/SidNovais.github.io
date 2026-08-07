@@ -12,17 +12,22 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/styles.css">
+
+<!-- Arms the scroll reveal. Inline and in the head so it lands before the
+     first paint — loaded any later, the page would flash into view and then
+     hide itself. Skipped entirely when the OS asks for reduced motion,
+     which leaves everything visible and static. See js/reveal.js. -->
+<script>
+  if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js-reveal');
+  }
+</script>
 </head>
 
 <body>
 
 <nav class="site-nav">
   <div class="nav-brand">Sidney Novais</div>
-  <div class="nav-links">
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </div>
 </nav>
 
 <main>
@@ -38,10 +43,6 @@
         <strong>C#/.NET, RabbitMQ, distributed architecture</strong> —
         for platforms that reach millions of patients.
       </p>
-      <div class="cta-row">
-        <a class="btn btn--solid" href="#projects">View the work</a>
-        <a class="btn btn--outline" href="#contact">Get in touch</a>
-      </div>
     </div>
   </section>
 
@@ -52,10 +53,9 @@
 
     <div class="timeline">
       <div class="timeline-header">
-        <div class="timeline-employer">
+        <a class="timeline-employer" href="https://ocean.health" target="_blank" rel="noopener">
           <img src="assets/img/ocean-health-logo.png" alt="Ocean Health">
-          <a href="https://ocean.health" target="_blank" rel="noopener">ocean.health</a>
-        </div>
+        </a>
         <h3 class="timeline-role">Software Engineer</h3>
       </div>
 
@@ -100,7 +100,7 @@
         <h3 class="project-title">Patient Notification Platform</h3>
         <div class="tech-tags">
           <span class="tech-tag"><img src="assets/img/icons/whatsapp.svg" width="13" height="13" alt="">WhatsApp API</span>
-          <span class="tech-tag"><img src="assets/img/icons/csharp.svg" width="13" height="13" alt="">.NET</span>
+          <span class="tech-tag"><img src="assets/img/icons/csharp.svg" width="13" height="13" alt="">C# / .NET</span>
           <span class="tech-tag"><img src="assets/img/icons/rabbitmq.svg" width="13" height="13" alt="">RabbitMQ</span>
           <span class="tech-tag"><img src="assets/img/icons/vue.svg" width="13" height="13" alt="">Vue.js</span>
         </div>
@@ -128,7 +128,8 @@
       <article class="project-card">
         <h3 class="project-title">Teleradiology Platform</h3>
         <div class="tech-tags">
-          <span class="tech-tag"><img src="assets/img/icons/csharp.svg" width="13" height="13" alt="">.NET</span>
+          <span class="tech-tag"><img src="assets/img/icons/csharp.svg" width="13" height="13" alt="">C# / .NET</span>
+          <span class="tech-tag"><img src="assets/img/icons/rabbitmq.svg" width="13" height="13" alt="">RabbitMQ</span>
           <span class="tech-tag"><img src="assets/img/icons/javascript.svg" width="13" height="13" alt="">JavaScript</span>
           <span class="tech-tag"><img src="assets/img/icons/vue.svg" width="13" height="13" alt="">Vue.js</span>
         </div>
@@ -143,21 +144,18 @@
     <h2 class="section-title section-title--lead">Let's build something worth remembering.</h2>
 
     <div class="contact-links">
-      <!-- TODO: replace with the real profile URL -->
-      <a href="#">LinkedIn</a>
-      <!-- TODO: replace with the real profile URL -->
-      <a href="#">GitHub</a>
-      <!-- TODO: replace with the real address -->
-      <a href="#">Email</a>
+      <a href="https://www.linkedin.com/in/sidneynovais/" target="_blank" rel="noopener me">LinkedIn</a>
+      <a href="https://github.com/SidNovais" target="_blank" rel="noopener me">GitHub</a>
     </div>
 
     <footer class="site-footer">
       <span>© 2026 Sidney Novais — São Paulo, Brazil</span>
-      <span>Old records, new code.</span>
     </footer>
   </section>
 
 </main>
+
+<script src="js/reveal.js"></script>
 
 </body>
 </html>

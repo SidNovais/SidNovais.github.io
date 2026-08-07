@@ -5,6 +5,10 @@
 *::before,
 *::after { box-sizing: border-box; }
 
+/* Nav anchors glide to their section instead of jumping. Turned off by the
+   prefers-reduced-motion guard at the foot of this file. */
+html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
   background: var(--paper);
@@ -60,6 +64,8 @@ img { max-width: 100%; }
 /* ── Layout ─────────────────────────────────────────────────────── */
 .section {
   padding: var(--section-y) var(--gutter);
+  /* Without this the sticky nav parks on top of whatever we scrolled to. */
+  scroll-margin-top: calc(var(--nav-h) + 24px);
 }
 .section--dark {
   background: var(--ink);
@@ -76,9 +82,7 @@ img { max-width: 100%; }
   top: 0;
   z-index: 10;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 24px;
   padding: 22px var(--gutter);
   background: color-mix(in srgb, var(--paper) 95%, transparent);
   backdrop-filter: blur(6px);
@@ -89,14 +93,6 @@ img { max-width: 100%; }
   font-family: var(--font-display);
   font-size: 14px;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.nav-links {
-  display: flex;
-  gap: 32px;
-  font-size: 13px;
-  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -159,39 +155,6 @@ img { max-width: 100%; }
   font-weight: 600;
 }
 
-/* ── Buttons ────────────────────────────────────────────────────── */
-.cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 36px;
-}
-
-.btn {
-  padding: 14px 28px;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border-radius: var(--radius);
-  border: 1px solid transparent;
-}
-.btn--solid {
-  background: var(--ink);
-  color: var(--paper);
-}
-.btn--solid:hover {
-  background: var(--accent);
-  color: var(--paper);
-}
-.btn--outline {
-  border-color: var(--ink);
-  color: var(--ink);
-}
-.btn--outline:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
 /* ── Experience timeline ────────────────────────────────────────── */
 /* Five columns: node · line · node · dashed line · open node. */
 .timeline {
@@ -211,20 +174,17 @@ img { max-width: 100%; }
   padding-bottom: 24px;
 }
 
+/* The logo is the link — there is no text left to change colour on hover,
+   so the affordance has to be visual. inline-flex also drops the baseline
+   gap an inline image would otherwise leave under itself. */
 .timeline-employer {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  display: inline-flex;
+  transition: opacity 0.15s ease;
 }
+.timeline-employer:hover { opacity: 0.65; }
 .timeline-employer img {
   height: 36px;
   width: auto;
-}
-.timeline-employer a {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.05em;
-  color: var(--muted);
 }
 
 .timeline-role {
@@ -365,17 +325,71 @@ img { max-width: 100%; }
   }
 }
 
+/* ── Scroll reveal ──────────────────────────────────────────────── */
+/* Elements fan into place as they enter the viewport: each swings up from
+   a tilt, hinged on its lower-left corner, and siblings start at a wider
+   angle and land a beat later than the one before — so a row of tags
+   unfolds like a hand of cards rather than arriving all at once.
+   js/reveal.js watches for each element crossing into view and flips
+   .is-visible on it; the motion below is an ordinary CSS transition, which
+   every browser can run.
+   Nothing is hidden unless <html> carries .js-reveal, which index.html
+   sets inline before first paint. So if JavaScript is off, or the script
+   fails to load, the page renders complete and static instead of blank —
+   and the inline guard skips the class entirely when the OS asks for
+   reduced motion.
+   Cards themselves are never animated: they sit on a black grid, so
+   tilting one would flash the background through the 2px gaps.
+   Keep this selector list in sync with REVEAL in js/reveal.js. */
+/* :where() and not :is() — deliberately. :is() would take the specificity
+   of its most specific argument (.contact-links a), outranking the
+   .is-visible rule below and pinning every element invisible for good.
+   :where() contributes nothing, so revealing always wins. */
+.js-reveal :where(.eyebrow,
+                  .section-title,
+                  .timeline,
+                  .project-title,
+                  .tech-tag,
+                  .contact-links a) {
+  opacity: 0;
+  transform: translateY(var(--fan-lift, 18px)) rotate(var(--fan-tilt, -4deg));
+  /* The hinge. Keeping it on the left edge also means the tilt can never
+     swing a wide heading out past the right gutter. */
+  transform-origin: 0 100%;
+  transition:
+    opacity 0.5s ease-out var(--fan-delay, 0s),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--fan-delay, 0s);
+}
+
+.js-reveal .is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Wide type needs a shallower angle than a small chip to read as the same
+   gesture — a heading at 12deg looks broken, not fanned. */
+.section-title { --fan-tilt: -2deg;   --fan-lift: 22px; }
+.eyebrow       { --fan-tilt: -3deg;   --fan-lift: 14px; }
+.project-title { --fan-tilt: -3deg; }
+.timeline      { --fan-tilt: -1.5deg; --fan-lift: 26px; }
+
+/* The fan proper. Angle widens and arrival slips later along the row.
+   Each tag is observed separately but they cross into view together, so
+   the delay is what staggers them. */
+.tech-tag { --fan-lift: 10px; }
+.tech-tag:nth-child(1) { --fan-tilt: -4deg;  --fan-delay: 0.05s; }
+.tech-tag:nth-child(2) { --fan-tilt: -7deg;  --fan-delay: 0.12s; }
+.tech-tag:nth-child(3) { --fan-tilt: -10deg; --fan-delay: 0.19s; }
+.tech-tag:nth-child(4) { --fan-tilt: -13deg; --fan-delay: 0.26s; }
+
+.contact-links a { --fan-lift: 12px; }
+.contact-links a:nth-child(1) { --fan-tilt: -8deg;  --fan-delay: 0.05s; }
+.contact-links a:nth-child(2) { --fan-tilt: -12deg; --fan-delay: 0.14s; }
+
 /* ── Narrow screens ─────────────────────────────────────────────── */
 /* The original bundle shipped no media queries; at 390px the two-column
    project grid and 56px gutters were unusable. */
 @media (max-width: 720px) {
-  .site-nav {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-  .nav-links { gap: 20px; }
-
   .project-grid { grid-template-columns: 1fr; }
   .project-card { padding: 28px; }
 
