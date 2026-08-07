@@ -48,8 +48,13 @@ enabled in the OS, everything renders in place and static.
 
 ## Preview locally
 
-Needs a server (the fonts and stylesheets are loaded by relative path, so
-opening the file directly over `file://` will not work reliably):
+Open `index.html` in a browser. No server, no build step — good enough
+for editing content, layout and colours.
+
+The one thing `file://` does not reproduce is the webfonts: Chrome treats
+every local file as its own opaque origin and refuses the cross-origin
+font fetch, so the page falls back to system faces and the display type
+looks wrong. Spacing and layout are unaffected. To check type, serve it:
 
 ```
 npx serve .
@@ -59,5 +64,9 @@ Then open http://localhost:3000.
 
 ## Deploy
 
-Push to GitHub, then enable Pages on the repository root of the default
-branch. There is no build step — what is in the repo is what gets served.
+Live at <https://sidnovais.github.io/>, served from the `main` branch of
+`SidNovais/SidNovais.github.io`.
+
+Push to `main` and Pages rebuilds by itself. There is no build step —
+what is in the repo is what gets served, and `.nojekyll` keeps the files
+from being run through Jekyll on the way.
