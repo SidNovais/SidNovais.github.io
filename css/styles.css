@@ -381,6 +381,9 @@ img { max-width: 100%; }
 .tech-tag:nth-child(2) { --fan-tilt: -7deg;  --fan-delay: 0.12s; }
 .tech-tag:nth-child(3) { --fan-tilt: -10deg; --fan-delay: 0.19s; }
 .tech-tag:nth-child(4) { --fan-tilt: -13deg; --fan-delay: 0.26s; }
+.tech-tag:nth-child(5) { --fan-tilt: -16deg; --fan-delay: 0.33s; }
+.tech-tag:nth-child(6) { --fan-tilt: -19deg; --fan-delay: 0.40s; }
+.tech-tag:nth-child(7) { --fan-tilt: -22deg; --fan-delay: 0.47s; }
 
 .contact-links a { --fan-lift: 12px; }
 .contact-links a:nth-child(1) { --fan-tilt: -8deg;  --fan-delay: 0.05s; }
