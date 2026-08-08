@@ -375,7 +375,12 @@ img { max-width: 100%; }
 
 /* The fan proper. Angle widens and arrival slips later along the row.
    Each tag is observed separately but they cross into view together, so
-   the delay is what staggers them. */
+   the delay is what staggers them.
+   The tilt stops widening at -22deg. Past roughly that angle a chip
+   reads as fallen over rather than fanned, so later tags hold the angle
+   and only the delay keeps stepping — the stagger alone carries the
+   gesture. Every rule past the cap is the same 3deg-free, 0.07s step,
+   so extending the row is a copy-paste of the last line. */
 .tech-tag { --fan-lift: 10px; }
 .tech-tag:nth-child(1) { --fan-tilt: -4deg;  --fan-delay: 0.05s; }
 .tech-tag:nth-child(2) { --fan-tilt: -7deg;  --fan-delay: 0.12s; }
@@ -384,6 +389,7 @@ img { max-width: 100%; }
 .tech-tag:nth-child(5) { --fan-tilt: -16deg; --fan-delay: 0.33s; }
 .tech-tag:nth-child(6) { --fan-tilt: -19deg; --fan-delay: 0.40s; }
 .tech-tag:nth-child(7) { --fan-tilt: -22deg; --fan-delay: 0.47s; }
+.tech-tag:nth-child(8) { --fan-tilt: -22deg; --fan-delay: 0.54s; }
 
 .contact-links a { --fan-lift: 12px; }
 .contact-links a:nth-child(1) { --fan-tilt: -8deg;  --fan-delay: 0.05s; }
