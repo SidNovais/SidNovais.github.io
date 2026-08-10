@@ -96,6 +96,92 @@ img { max-width: 100%; }
   text-transform: uppercase;
 }
 
+/* ── Language switcher ──────────────────────────────────────────── */
+/* margin-left:auto is what pins it to the right edge — the nav is a flex
+   row with only the brand beside it. position:relative makes this the
+   containing block for the menu below. */
+.lang-switch {
+  position: relative;
+  margin-left: auto;
+}
+
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  /* Buttons inherit none of this from the page. */
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--tag-ink);
+  background: transparent;
+  border: 1px solid var(--tag-border);
+  border-radius: 0;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.lang-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* CSS triangle rather than a glyph: it inherits the button's colour on
+   hover and needs no font coverage. */
+.lang-caret {
+  width: 0;
+  height: 0;
+  border-left: 3.5px solid transparent;
+  border-right: 3.5px solid transparent;
+  border-top: 4px solid currentColor;
+  transition: transform 0.15s ease;
+}
+.lang-toggle[aria-expanded="true"] .lang-caret { transform: rotate(180deg); }
+
+/* right:0 rather than left:0 — the panel is wider than the button, so it
+   has to grow leftward or it would spill past the gutter. The nav already
+   carries z-index:10 and no overflow clip, so this paints over the hero. */
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--paper);
+  border: 1px solid var(--tag-border);
+}
+/* [hidden] would otherwise lose to the display:block above. */
+.lang-menu[hidden] { display: none; }
+
+.lang-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--tag-ink);
+  background: transparent;
+  border: 0;
+  padding: 9px 14px;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.lang-menu li + li button { border-top: 1px solid var(--rule); }
+
+.lang-menu button:hover { color: var(--accent); }
+.lang-menu button[aria-current="true"] { color: var(--accent); }
+
+/* Keyboard users need to see where they are; mouse users do not need a
+   ring on every click. */
+.lang-toggle:focus-visible,
+.lang-menu button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
 /* ── Hero ───────────────────────────────────────────────────────── */
 .hero {
   min-height: 86vh;

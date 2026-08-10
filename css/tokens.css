@@ -24,7 +24,10 @@
   /* ── Rhythm ─────────────────────────────────────────── */
   --gutter: 56px;            /* horizontal page padding */
   --section-y: 100px;        /* vertical section padding */
-  --nav-h: 66px;             /* sticky nav height — offsets anchor jumps */
+  --nav-h: 75px;             /* sticky nav height — offsets anchor jumps.
+                                Was 66px before the language switcher; the
+                                button is taller than the brand line box and
+                                now sets the nav's height. */
 
   /* ── Misc ───────────────────────────────────────────── */
   --node-size: 14px;         /* timeline dot diameter */

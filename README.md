@@ -12,6 +12,7 @@ css/
   fonts.css             @font-face declarations
   styles.css            component styles
 js/
+  i18n.js               en-US / pt-BR copy, language detection, switcher
   reveal.js             fans elements in as they scroll into view
 assets/
   fonts/                self-hosted woff2 subsets
@@ -45,6 +46,51 @@ The page never depends on the script: elements are only hidden while
 `<html>` carries `js-reveal`, which the inline snippet in `index.html`
 adds before the first paint. With JavaScript off, or with reduced motion
 enabled in the OS, everything renders in place and static.
+
+## Translations
+
+The page is bilingual: en-US and pt-BR. Both languages live in the `DICT`
+object at the top of `js/i18n.js` — not in separate JSON files, because
+`fetch()` is blocked on `file://` and the page has to work when opened
+directly.
+
+The HTML holds the English copy. That is the source of truth and what a
+visitor sees with JavaScript off; the script rewrites it in place. To make
+something translatable, add a key to both locales in `DICT` and point at it
+from the markup:
+
+```html
+<h3 class="project-title" data-i18n="projects.lis">Laboratory Information System</h3>
+```
+
+Three attributes, depending on what is being replaced:
+
+| Attribute | Replaces | Use for |
+|---|---|---|
+| `data-i18n` | `textContent` | almost everything |
+| `data-i18n-html` | `innerHTML` | copy with inline markup — only `.hero-lede` |
+| `data-i18n-label` | `aria-label` | the switcher button |
+
+A key missing from `DICT` leaves the markup untouched rather than blanking
+it, so a typo costs one string and not the section.
+
+Proper nouns stay out of `DICT`: the name, the LinkedIn and GitHub links,
+and every tech tag. The menu entries name each language in its own words
+("English (US)", "Português (BR)"), so they read the same either way.
+
+Which language a visitor gets, first match winning:
+
+1. `?lang=pt-BR` in the URL — for the visit only, never saved. Handy for
+   sharing a link in a given language, and for testing without touching
+   browser settings.
+2. Their last explicit pick, from `localStorage['sn-lang']`.
+3. `navigator.languages`, scanned in order — the browser/OS preference. Any
+   `pt-*` tag lands on pt-BR, any `en-*` on en-US.
+4. en-US.
+
+No new fonts were needed. `css/fonts.css` maps `U+0000-00FF` to the `latin`
+subsets, which already carry Ç Ã Õ Ê É in both cases — so `EXPERIÊNCIA` sets
+in Anton without falling back.
 
 ## Preview locally
 

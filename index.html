@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sidney Novais — Software Engineer</title>
 <meta name="description" content="Software engineer in São Paulo, Brazil. Seven years building the distributed systems behind Brazil's health tech — C#/.NET, RabbitMQ, HL7.">
+<!-- Title and description above are the en-US copy and the fallback when
+     JavaScript is off; js/i18n.js rewrites both for pt-BR visitors. -->
 
 <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/work-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,6 +30,21 @@
 
 <nav class="site-nav">
   <div class="nav-brand">Sidney Novais</div>
+
+  <!-- Language switcher. The menu is anchored to the right edge so it grows
+       inward and never crosses the gutter. See js/i18n.js. -->
+  <div class="lang-switch">
+    <button type="button" class="lang-toggle"
+            aria-expanded="false" aria-controls="lang-menu"
+            data-i18n-label="nav.langLabel">
+      <span class="lang-toggle-text">EN</span>
+      <span class="lang-caret" aria-hidden="true"></span>
+    </button>
+    <ul class="lang-menu" id="lang-menu" hidden>
+      <li><button type="button" data-lang="en-US" aria-current="true">English (US)</button></li>
+      <li><button type="button" data-lang="pt-BR">Português (BR)</button></li>
+    </ul>
+  </div>
 </nav>
 
 <main>
@@ -36,9 +53,10 @@
   <section class="hero">
     <div class="hero-bg"></div>
     <div class="hero-inner">
-      <p class="eyebrow hero-eyebrow">Software Engineer · São Paulo, Brazil</p>
+      <p class="eyebrow hero-eyebrow" data-i18n="hero.eyebrow">Software Engineer · São Paulo, Brazil</p>
       <h1 class="hero-title">Sidney Novais</h1>
-      <p class="hero-lede">
+      <!-- data-i18n-html, not data-i18n: this copy carries a <strong>. -->
+      <p class="hero-lede" data-i18n-html="hero.lede">
         Seven years building the systems behind Brazil's health tech —
         <strong>C#/.NET, RabbitMQ, distributed architecture</strong> —
         for platforms that reach millions of patients.
@@ -48,15 +66,15 @@
 
   <!-- ── Experience ────────────────────────────────────────────── -->
   <section id="experience" class="section section--dark">
-    <p class="eyebrow">01 / Experience</p>
-    <h2 class="sr-only">Experience</h2>
+    <p class="eyebrow" data-i18n="exp.eyebrow">01 / Experience</p>
+    <h2 class="sr-only" data-i18n="exp.heading">Experience</h2>
 
     <div class="timeline">
       <div class="timeline-header">
         <a class="timeline-employer" href="https://ocean.health" target="_blank" rel="noopener">
           <img src="assets/img/ocean-health-logo.png" alt="Ocean Health">
         </a>
-        <h3 class="timeline-role">Software Engineer</h3>
+        <h3 class="timeline-role" data-i18n="exp.role">Software Engineer</h3>
       </div>
 
       <div class="timeline-stop">
@@ -74,7 +92,7 @@
       <div class="timeline-line timeline-line--dashed in-progress-line"></div>
 
       <div class="timeline-stop">
-        <span class="timeline-year timeline-year--current">In Progress</span>
+        <span class="timeline-year timeline-year--current" data-i18n="exp.inProgress">In Progress</span>
         <span class="timeline-node timeline-node--open in-progress-node"></span>
       </div>
     </div>
@@ -82,13 +100,13 @@
 
   <!-- ── Projects ──────────────────────────────────────────────── -->
   <section id="projects" class="section">
-    <p class="eyebrow">02 / Projects</p>
-    <h2 class="section-title">Selected work</h2>
+    <p class="eyebrow" data-i18n="projects.eyebrow">02 / Projects</p>
+    <h2 class="section-title" data-i18n="projects.title">Selected work</h2>
 
     <div class="project-grid">
 
       <article class="project-card">
-        <h3 class="project-title">Laboratory Information System</h3>
+        <h3 class="project-title" data-i18n="projects.lis">Laboratory Information System</h3>
         <div class="tech-tags">
           <span class="tech-tag"><img src="assets/img/icons/csharp.svg" width="13" height="13" alt="">C# / .NET</span>
           <span class="tech-tag"><img src="assets/img/icons/postgresql.svg" width="13" height="13" alt="">PostgreSQL</span>
@@ -102,7 +120,7 @@
       </article>
 
       <article class="project-card">
-        <h3 class="project-title">Patient Notification Platform</h3>
+        <h3 class="project-title" data-i18n="projects.notify">Patient Notification Platform</h3>
         <div class="tech-tags">
           <span class="tech-tag"><img src="assets/img/icons/whatsapp.svg" width="13" height="13" alt="">WhatsApp API</span>
           <span class="tech-tag"><img src="assets/img/icons/csharp.svg" width="13" height="13" alt="">C# / .NET</span>
@@ -114,7 +132,7 @@
       </article>
 
       <article class="project-card">
-        <h3 class="project-title">Real-Time Scheduling Engine</h3>
+        <h3 class="project-title" data-i18n="projects.sched">Real-Time Scheduling Engine</h3>
         <div class="tech-tags">
           <span class="tech-tag"><img src="assets/img/icons/php.svg" width="13" height="13" alt="">PHP</span>
           <span class="tech-tag"><img src="assets/img/icons/vue.svg" width="13" height="13" alt="">Vue.js</span>
@@ -123,7 +141,7 @@
       </article>
 
       <article class="project-card">
-        <h3 class="project-title">Radiology Information System</h3>
+        <h3 class="project-title" data-i18n="projects.ris">Radiology Information System</h3>
         <div class="tech-tags">
           <span class="tech-tag"><img src="assets/img/icons/php.svg" width="13" height="13" alt="">PHP</span>
           <span class="tech-tag"><img src="assets/img/icons/mysql.svg" width="13" height="13" alt="">MySQL</span>
@@ -137,7 +155,7 @@
       </article>
 
       <article class="project-card">
-        <h3 class="project-title">Teleradiology Platform</h3>
+        <h3 class="project-title" data-i18n="projects.tele">Teleradiology Platform</h3>
         <div class="tech-tags">
           <span class="tech-tag"><img src="assets/img/icons/csharp.svg" width="13" height="13" alt="">C# / .NET</span>
           <span class="tech-tag"><img src="assets/img/icons/mysql.svg" width="13" height="13" alt="">MySQL</span>
@@ -151,7 +169,7 @@
       </article>
 
       <article class="project-card">
-        <h3 class="project-title">Results Center</h3>
+        <h3 class="project-title" data-i18n="projects.results">Results Center</h3>
         <div class="tech-tags">
           <span class="tech-tag"><img src="assets/img/icons/php.svg" width="13" height="13" alt="">PHP</span>
           <span class="tech-tag"><img src="assets/img/icons/slim.svg" width="13" height="13" alt="">Slim Framework</span>
@@ -166,8 +184,8 @@
 
   <!-- ── Contact ───────────────────────────────────────────────── -->
   <section id="contact" class="section section--tail">
-    <p class="eyebrow">03 / Contact</p>
-    <h2 class="section-title section-title--lead">Let's build something worth remembering.</h2>
+    <p class="eyebrow" data-i18n="contact.eyebrow">03 / Contact</p>
+    <h2 class="section-title section-title--lead" data-i18n="contact.title">Let's build something worth remembering.</h2>
 
     <div class="contact-links">
       <a href="https://www.linkedin.com/in/sidneynovais/" target="_blank" rel="noopener me">LinkedIn</a>
@@ -175,12 +193,14 @@
     </div>
 
     <footer class="site-footer">
-      <span>© 2026 Sidney Novais — São Paulo, Brazil</span>
+      <span data-i18n="footer.copy">© 2026 Sidney Novais — São Paulo, Brazil</span>
     </footer>
   </section>
 
 </main>
 
+<!-- i18n first: it settles the final copy before the reveal measures anything. -->
+<script src="js/i18n.js"></script>
 <script src="js/reveal.js"></script>
 
 </body>
