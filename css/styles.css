@@ -387,18 +387,44 @@ img { max-width: 100%; }
 }
 
 /* ── Motion ─────────────────────────────────────────────────────── */
-@keyframes dash-glow {
-  0%, 100% { background-position: 0 0; filter: brightness(1); }
-  50%      { background-position: 32px 0; filter: brightness(1.7); }
+/* "In progress" has to read as work still running, so nothing here reverses.
+   One cycle travels exactly one pattern period (64px), which puts the loop
+   point on top of an identical frame — the march never visibly restarts. */
+@keyframes dash-march {
+  from { background-position: 0 0; }
+  to   { background-position: 64px 0; }
 }
 
+/* Outward-only ripple: the ring is already fully transparent at 70%, so the
+   collapse back to zero spread happens out of sight. */
 @keyframes node-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 oklch(0.55 0.09 40 / 0.5); }
-  50%      { box-shadow: 0 0 0 8px oklch(0.55 0.09 40 / 0); }
+  0%   { box-shadow: 0 0 0 0 oklch(0.55 0.09 40 / 0.5); }
+  70%  { box-shadow: 0 0 0 10px oklch(0.55 0.09 40 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(0.55 0.09 40 / 0); }
 }
 
-.in-progress-line { animation: dash-glow 1.4s linear infinite; }
-.in-progress-node { animation: node-pulse 1.4s ease-out infinite; }
+/* Same 8-on/8-off rhythm as the plain dashed line, but each run of four
+   dashes fades out behind the leading one. The trail is what makes the
+   direction legible — a uniform dash pattern in motion reads as ambiguous,
+   and brightening the whole line (the old approach) blinks instead of
+   travelling.
+
+   background-size pins the tile to exactly one 64px period. Left on `auto`
+   the gradient would be stretched to the line's own width, and sliding it
+   would expose the seam between tiles as a break in the dash rhythm. */
+.in-progress-line {
+  background-image: linear-gradient(
+    90deg,
+    oklch(0.55 0.09 40 / 0.2)  0 8px,     transparent 8px 16px,
+    oklch(0.55 0.09 40 / 0.45) 16px 24px, transparent 24px 32px,
+    oklch(0.55 0.09 40 / 0.72) 32px 40px, transparent 40px 48px,
+    var(--accent)              48px 56px, transparent 56px 64px
+  );
+  background-size: 64px 100%;
+  background-repeat: repeat-x;
+  animation: dash-march 2.2s linear infinite;
+}
+.in-progress-node { animation: node-pulse 1.8s ease-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -408,6 +434,16 @@ img { max-width: 100%; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* The trail only makes sense in motion; frozen it just looks like dashes
+     that faded unevenly. Fall back to the plain dashed line. */
+  .in-progress-line {
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--accent) 0 8px,
+      transparent 8px 16px
+    );
   }
 }
 
