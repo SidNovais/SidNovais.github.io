@@ -386,6 +386,12 @@ img { max-width: 100%; }
   color: var(--muted);
 }
 
+/* Sits opposite the copyright in the footer's flex row. Right-aligned so a
+   wrap at mid widths breaks against the gutter rather than mid-row. */
+.footer-motto {
+  text-align: right;
+}
+
 /* ── Motion ─────────────────────────────────────────────────────── */
 /* "In progress" has to read as work still running, so nothing here reverses.
    One cycle travels exactly one pattern period (64px), which puts the loop
@@ -529,6 +535,8 @@ img { max-width: 100%; }
     align-items: flex-start;
     gap: 8px;
   }
+
+  .footer-motto { text-align: left; }
 
   /* Stack the timeline: each stop on its own row, connectors hidden. */
   .timeline {

@@ -58,7 +58,8 @@
 
       'contact.eyebrow': '03 / Contact',
       'contact.title': 'Let\'s build something worth remembering.',
-      'footer.copy': '© 2026 Sidney Novais — São Paulo, Brazil'
+      'footer.copy': '© 2026 Sidney Novais — São Paulo, Brazil',
+      'footer.motto': 'There is nothing more important than serving.'
     },
 
     'pt-BR': {
@@ -86,7 +87,8 @@
 
       'contact.eyebrow': '03 / Contato',
       'contact.title': 'Vamos construir algo que valha a pena lembrar.',
-      'footer.copy': '© 2026 Sidney Novais — São Paulo, Brasil'
+      'footer.copy': '© 2026 Sidney Novais — São Paulo, Brasil',
+      'footer.motto': 'Não há nada mais importante do que servir.'
     }
   };
 
